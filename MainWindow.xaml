@@ -1,0 +1,103 @@
+﻿<Window x:Class="paint.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:local="clr-namespace:paint"
+        mc:Ignorable="d"
+        Title="Paint App" Height="1080" Width="1920" Background="#f0f0f0">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#ffffff"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderBrush" Value="#ddd"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="Black" Opacity="0.1" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#e0e0e0"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="Black" Opacity="0.4" ShadowDepth="5"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ColorButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <InkCanvas x:Name="myInkCanvas" Background="White" MouseLeftButtonDown="myInkCanvas_MouseLeftButtonDown" ForceCursor="True"/>
+
+        <Border Background="LightGray" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="70" Effect="{DynamicResource DropShadowEffect}">
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                
+                <!--TOOLBAR-->
+                <Button Click="Undo_Click" Height="42" Width="64">
+                    <Image Source="Resources\undo.png" Width="32" Height="32"/>
+                </Button>
+
+                <Button Click="InkMode_Click" >
+                    <Image Source="Resources\ink.png" Width="32" Height="32"/>
+                </Button>
+                <Button Click="Eyedropper_Click">
+                    <Image Source="Resources\eyedropper.png" Width="32" Height="32"/>
+                </Button>
+                <Button Click="Fill_Click">
+                    <Image Source="Resources\fill.png" Width="32" Height="32"/>
+                </Button>
+                <Button Click="EraseByPoint_Click">
+                    <Image Source="Resources\eraser.png" Width="32" Height="32"/>
+                </Button>
+                <Button Click="SelectMode_Click">
+                    <Image Source="Resources\select.png" Width="32" Height="32"/>
+                </Button>
+                <Button Click="Clear_Click">
+                    <Image Source="Resources\clear.png" Width="32" Height="32"/>
+                </Button>
+                <Button Click="Save_Click">
+                    <Image Source="Resources\save.png" Width="32" Height="32"/>
+                </Button>
+                <Button Click="Open_Click">
+                    <Image Source="Resources\open.png" Width="32" Height="32"/>
+                </Button>
+
+                <!--COLOR PICKER-->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <Image Source="Resources\colorpicker.png" Width="35" Height="35" Margin="0,0,5,0"/>
+                    <xctk:ColorPicker x:Name="colorPicker" Width="130" Height="30" DisplayColorAndName="False" SelectedColorChanged="colorPicker_SelectedColorChanged" UsingAlphaChannel="False" Margin="0"/>
+                </StackPanel>
+
+                <!--THICKNESS-->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <Image Source="Resources\thickness.png" Width="39" Height="36" Margin="0,0,5,0"/>
+                    <Slider x:Name="thicknessSlider" Minimum="1" Maximum="20" Width="120" Value="2" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="ThicknessSlider_ValueChanged" Height="21"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
